@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-//Start
+//Start program here!
 void main() {
   runApp(const MyApp());
 }
