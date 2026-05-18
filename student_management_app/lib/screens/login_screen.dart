@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'dashboard_screen.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
 
 class LoginScreen extends StatefulWidget {
   @override
@@ -11,7 +14,8 @@ class _LoginScreenState extends State<LoginScreen> {
   String email = '';
   String password = '';
 
-
+/*
+  * Code to Test API
   void login() {
     if (_formKey.currentState!.validate()) {
       Navigator.pushReplacement(
@@ -39,6 +43,55 @@ class _LoginScreenState extends State<LoginScreen> {
       );
     }
   }
+
+  void testApi() async {
+      final response = await http.get(
+        Uri.parse('https://jsonplaceholder.typicode.com/posts'),
+      );
+
+      print(response.body);
+    }
+  *
+  */
+
+  void login() async {
+    print("LOGIN START ✅");
+
+    final response = await http.post(
+      Uri.parse('http://10.0.2.2:8000/api/login'), // change if real phone
+      headers: {'Accept': 'application/json'},
+      body: {
+        'email': email,
+        'password': password,
+      },
+    );
+
+    print("RESPONSE: ${response.body}");
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+
+      String token = data['token'];
+
+      print("TOKEN: $token ✅");
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => DashboardScreen()),
+      );
+    } else {
+      print("LOGIN FAILED ❌");
+
+      showDialog(
+        context: context,
+        builder: (_) => AlertDialog(
+          title: Text("Login Failed"),
+          content: Text("Invalid credentials"),
+        ),
+      );
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(height: 20),
 
               ElevatedButton(
-                onPressed: login,
+                onPressed: login, // 👈 change this temporarily
                 child: Text("Login"),
               )
             ],
