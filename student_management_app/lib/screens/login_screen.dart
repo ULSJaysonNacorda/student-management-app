@@ -58,7 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
     print("LOGIN START ✅");
 
     final response = await http.post(
-      Uri.parse('http://10.0.2.2:8000/api/login'), // change if real phone
+      Uri.parse('http://10.104.155.124:8000/api/login'), // change if real phone
       headers: {'Accept': 'application/json'},
       body: {
         'email': email,
@@ -85,7 +85,10 @@ class _LoginScreenState extends State<LoginScreen> {
       showDialog(
         context: context,
         builder: (_) => AlertDialog(
-          title: Text("Login Failed"),
+          title: Text(
+              "Login Failed",
+            style: TextStyle(color: Colors.red),
+          ),
           content: Text("Invalid credentials"),
         ),
       );
